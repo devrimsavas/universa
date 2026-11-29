@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Universa.App/Universa.App.csproj" />
+    <Project Path="src/Universa.Core/Universa.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Universa.App.Tests/Universa.App.Tests.csproj" />
+    <Project Path="tests/Universa.Tests/Universa.Tests.csproj" />
+  </Folder>
+</Solution>

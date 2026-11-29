@@ -1,0 +1,247 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Universa.App.ViewModels"
+        xmlns:c="using:Universa.App.Controls"
+        x:Class="Universa.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Universa"
+        Width="1440" Height="920" MinWidth="1200" MinHeight="780"
+        Background="{StaticResource SpaceBrush}">
+
+    <Grid RowDefinitions="Auto,*,150" Margin="12">
+
+        <!-- Top bar -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold"
+                           Foreground="{StaticResource AccentBrush}" />
+                <Border Width="14" Height="14" CornerRadius="7" Background="{Binding PlayerColor}"
+                        VerticalAlignment="Center" />
+                <TextBlock Text="{Binding PlayerName}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Clock}" FontSize="16" FontFamily="Consolas, Menlo, monospace"
+                           Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                <Button Content="Pause [Space]" Command="{Binding TogglePauseCommand}" HotKey="Space" />
+                <Button Classes="speed" Content="Slow" Command="{Binding SetSpeedCommand}" CommandParameter="1" />
+                <Button Classes="speed" Content="Normal" Command="{Binding SetSpeedCommand}" CommandParameter="2" />
+                <Button Classes="speed" Content="Fast" Command="{Binding SetSpeedCommand}" CommandParameter="3" />
+                <Button Classes="speed" Content="Turbo" Command="{Binding SetSpeedCommand}" CommandParameter="4" />
+                <Button Content="Next year" Command="{Binding NextYearCommand}" IsEnabled="{Binding !IsRunning}" />
+                <ComboBox ItemsSource="{Binding ReportModes}" SelectedItem="{Binding SelectedReportMode}"
+                          Width="180">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ReportMode">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <DropDownButton Content="New game">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout>
+                            <MenuItem Header="Lead Northania" Command="{Binding NewGameCommand}" CommandParameter="0" />
+                            <MenuItem Header="Lead Southara" Command="{Binding NewGameCommand}" CommandParameter="1" />
+                            <MenuItem Header="Lead Eastfold" Command="{Binding NewGameCommand}" CommandParameter="2" />
+                            <MenuItem Header="Lead Westmark" Command="{Binding NewGameCommand}" CommandParameter="3" />
+                            <MenuItem Header="Lead Centralis" Command="{Binding NewGameCommand}" CommandParameter="4" />
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+        </Grid>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+
+            <!-- Map and tile actions -->
+            <StackPanel Grid.Column="0" Spacing="10" Margin="0,0,12,0">
+                <Border Classes="panel" Padding="6">
+                    <c:MapControl World="{Binding World}" SelectedTile="{Binding SelectedTile}"
+                                  Version="{Binding Version}" Width="520" Height="520" Cursor="Hand" />
+                </Border>
+                <Border Classes="panel" Width="534">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{Binding TileText}" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Settle" Command="{Binding SettleCommand}" IsEnabled="{Binding CanSettle}" />
+                            <Button Content="Attack" Command="{Binding AttackCommand}" IsEnabled="{Binding CanAttack}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding SettleText}" Classes="muted" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding AttackText}" Classes="muted" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Tabs -->
+            <TabControl Grid.Column="1">
+
+                <TabItem Header="Country">
+                    <ScrollViewer>
+                        <StackPanel Spacing="10" Margin="0,8,8,0">
+                            <Border Classes="panel">
+                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Classes="muted" Text="Population" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding PopulationText}" />
+                                    <TextBlock Grid.Row="1" Classes="muted" Text="Food" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FoodText}" Foreground="{Binding FoodBrush}" />
+                                    <TextBlock Grid.Row="2" Classes="muted" Text="Industry" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding IndustryText}" />
+                                    <TextBlock Grid.Row="3" Classes="muted" Text="Science" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ScienceText}" />
+                                    <TextBlock Grid.Row="4" Classes="muted" Text="Housing" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding HousingText}" />
+                                    <TextBlock Grid.Row="5" Classes="muted" Text="Land" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding LandText}" />
+                                    <TextBlock Grid.Row="6" Classes="muted" Text="Workforce" />
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding WorkforceText}" />
+                                    <TextBlock Grid.Row="7" Classes="muted" Text="Research" />
+                                    <StackPanel Grid.Row="7" Grid.Column="1">
+                                        <TextBlock Text="{Binding ResearchText}" />
+                                        <ProgressBar Value="{Binding ResearchProgress}" Maximum="100" Height="6" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border Classes="panel">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="title" Text="Labor" />
+                                    <Grid ColumnDefinitions="90,*,50" RowDefinitions="Auto,Auto,Auto">
+                                        <TextBlock Text="Farms" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding FarmPercent}" />
+                                        <TextBlock Grid.Column="2" Classes="value" VerticalAlignment="Center"
+                                                   Text="{Binding FarmPercent, StringFormat={}{0:0}%}" />
+                                        <TextBlock Grid.Row="1" Text="Industry" VerticalAlignment="Center" />
+                                        <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding IndustryPercent}" />
+                                        <TextBlock Grid.Row="1" Grid.Column="2" Classes="value" VerticalAlignment="Center"
+                                                   Text="{Binding IndustryPercent, StringFormat={}{0:0}%}" />
+                                        <TextBlock Grid.Row="2" Text="Science" VerticalAlignment="Center" />
+                                        <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding SciencePercent}" />
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Classes="value" VerticalAlignment="Center"
+                                                   Text="{Binding SciencePercent, StringFormat={}{0:0}%}" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding LaborHint}" Classes="muted" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="panel">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="title" Text="Technologies" />
+                                    <ItemsControl ItemsSource="{Binding Techs}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TechRow">
+                                                <Grid ColumnDefinitions="130,50,*,90,90" Margin="0,2">
+                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Cost}" Classes="muted" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Effect}" Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="{Binding StatusBrush}" VerticalAlignment="Center" />
+                                                    <Button Grid.Column="4" Content="Research" IsVisible="{Binding CanChoose}"
+                                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ResearchCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Classes="muted" Text="Switching research loses the progress made so far." />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="World">
+                    <Grid RowDefinitions="Auto,*" Margin="0,8,8,0">
+                        <Border Classes="panel" Margin="0,0,0,10">
+                            <StackPanel>
+                                <Grid ColumnDefinitions="24,150,100,70,70,90,*" Margin="0,0,0,6">
+                                    <TextBlock Grid.Column="1" Classes="muted" Text="Country" />
+                                    <TextBlock Grid.Column="2" Classes="muted" Text="Population" />
+                                    <TextBlock Grid.Column="3" Classes="muted" Text="Tiles" />
+                                    <TextBlock Grid.Column="4" Classes="muted" Text="Techs" />
+                                    <TextBlock Grid.Column="5" Classes="muted" Text="Food stock" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Countries}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:CountryRow">
+                                            <Grid ColumnDefinitions="24,150,100,70,70,90,*" Margin="0,3">
+                                                <Border Width="12" Height="12" CornerRadius="6" Background="{Binding Color}" HorizontalAlignment="Left" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="{Binding Weight}" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Population}" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Tiles}" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Techs}" />
+                                                <TextBlock Grid.Column="5" Text="{Binding Food}" />
+                                                <TextBlock Grid.Column="6" Text="{Binding Status}" Foreground="{StaticResource BadBrush}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="1" Classes="panel">
+                            <Grid RowDefinitions="Auto,*">
+                                <TextBlock Classes="title" Text="Population over time" />
+                                <c:ChartControl Grid.Row="1" World="{Binding World}" Version="{Binding Version}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="People" IsSelected="{Binding PeopleTabActive}">
+                    <Grid ColumnDefinitions="*,*" Margin="0,8,8,0">
+                        <Border Classes="panel" Margin="0,0,10,0">
+                            <Grid RowDefinitions="Auto,*">
+                                <Grid ColumnDefinitions="*,40,30,80,60" Margin="6,0,6,6">
+                                    <TextBlock Classes="muted" Text="Name" />
+                                    <TextBlock Grid.Column="1" Classes="muted" Text="Age" />
+                                    <TextBlock Grid.Column="2" Classes="muted" Text="Sex" />
+                                    <TextBlock Grid.Column="3" Classes="muted" Text="Job" />
+                                    <TextBlock Grid.Column="4" Classes="muted" Text="Eyes" />
+                                </Grid>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding People}" SelectedItem="{Binding SelectedPerson}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PersonRow">
+                                            <Grid ColumnDefinitions="*,40,30,80,60">
+                                                <TextBlock Text="{Binding Name}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Age}" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Gender}" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Job}" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Eyes}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="1" Classes="panel">
+                            <Grid RowDefinitions="Auto,Auto,*">
+                                <TextBlock Classes="title" Text="Family tree (parents)" />
+                                <TextBlock Grid.Row="1" Text="{Binding PersonText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <TreeView Grid.Row="2" ItemsSource="{Binding FamilyTree}">
+                                    <TreeView.ItemTemplate>
+                                        <TreeDataTemplate x:DataType="vm:TreeNode" ItemsSource="{Binding Children}">
+                                            <TextBlock Text="{Binding Title}" />
+                                        </TreeDataTemplate>
+                                    </TreeView.ItemTemplate>
+                                </TreeView>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <!-- Log -->
+        <Border Grid.Row="2" Classes="panel" Margin="0,10,0,0" Padding="8">
+            <ListBox ItemsSource="{Binding Log}" Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LogRow">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Year}" Classes="muted" Width="50" FontFamily="Consolas, Menlo, monospace" />
+                            <TextBlock Text="{Binding Text}" Foreground="{Binding Brush}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+    </Grid>
+</Window>
