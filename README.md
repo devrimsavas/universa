@@ -8,7 +8,7 @@ genes from its parents, and every family can be traced back through the
 generations. Farms must feed everyone, industry builds houses and pays for new
 land, science unlocks technologies, and the neighbours are hungry for land too.
 
-![Universa](docs/screenshot-1.png)
+![Universa](docs/universa4.png)
 
 **New to the game?** Read the illustrated guide: [How to Play (PDF)](docs/Universa_How_to_Play.pdf).
 
