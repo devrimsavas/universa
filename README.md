@@ -31,7 +31,9 @@ This version separates the two:
 The result runs on Windows, Linux and macOS from the same code. The same core
 could just as well drive a console or web version again.
 
-![Family tree](docs/screenshot-2.png)
+![Game Screen](docs/screenshot-2.png)
+
+![World Population](docs/screenshot-3.png)
 
 ## Run
 
@@ -44,24 +46,24 @@ dotnet test
 
 ## Projects
 
-| Project | What it is |
-|---|---|
-| `src/Universa.Core` | Game state and rules. No UI code, never writes to the console. |
-| `src/Universa.App` | Avalonia 12 desktop app (MVVM with CommunityToolkit.Mvvm) |
-| `tests/Universa.Tests` | xUnit tests for the simulation |
-| `tests/Universa.App.Tests` | Headless Avalonia tests for the window and view model |
+| Project                    | What it is                                                     |
+| -------------------------- | -------------------------------------------------------------- |
+| `src/Universa.Core`        | Game state and rules. No UI code, never writes to the console. |
+| `src/Universa.App`         | Avalonia 12 desktop app (MVVM with CommunityToolkit.Mvvm)      |
+| `tests/Universa.Tests`     | xUnit tests for the simulation                                 |
+| `tests/Universa.App.Tests` | Headless Avalonia tests for the window and view model          |
 
 ### Core
 
-| File | Contents |
-|---|---|
-| `Models/` | `Person`, `Country`, `Tile`, technologies, records for logs, events and reports |
-| `Rules.cs` | Every balance number in one place |
-| `World.cs` | The game state, map and family tree queries, settle/attack/research actions |
-| `WorldFactory.cs` | Terrain generation, start territories, the first 200 people |
-| `Simulation.cs` | One year: events, jobs, food, housing, research, deaths, marriages, births |
-| `Ai.cs` | How the other four countries decide |
-| `Reports.cs` | Year-end report and advisor tips |
+| File              | Contents                                                                        |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `Models/`         | `Person`, `Country`, `Tile`, technologies, records for logs, events and reports |
+| `Rules.cs`        | Every balance number in one place                                               |
+| `World.cs`        | The game state, map and family tree queries, settle/attack/research actions     |
+| `WorldFactory.cs` | Terrain generation, start territories, the first 200 people                     |
+| `Simulation.cs`   | One year: events, jobs, food, housing, research, deaths, marriages, births      |
+| `Ai.cs`           | How the other four countries decide                                             |
+| `Reports.cs`      | Year-end report and advisor tips                                                |
 
 ## How to play
 
@@ -77,9 +79,9 @@ The clock runs by itself (Slow / Normal / Fast / Turbo, `Space` pauses).
 - **Industry** builds houses automatically (up to half the stock each year) and
   pays for new land. Without free houses few children are born.
 - **Science** researches the technology you choose in the Country tab.
-- **Land:** click a wild tile next to your border and press *Settle*. The cost
+- **Land:** click a wild tile next to your border and press _Settle_. The cost
   grows with the size of your country.
-- **War:** click a neighbour's border tile and press *Attack*. The chance depends
+- **War:** click a neighbour's border tile and press _Attack_. The chance depends
   on the size of both workforces; soldiers die on both sides.
 - **Reports:** every year, every 10 years or never, with advisor tips.
 
