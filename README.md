@@ -30,6 +30,7 @@ This version separates the two:
 
 The result runs on Windows, Linux and macOS from the same code. The same core
 could just as well drive a console or web version again.
+screenshots 
 
 ![Game Screen](docs/screenshot-2.png)
 
